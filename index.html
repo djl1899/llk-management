@@ -199,7 +199,19 @@ img,video{display:block;max-width:100%}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
 .sec-head h2{font-size:clamp(44px,6.4vw,100px);line-height:.95;font-weight:700;letter-spacing:-.04em;margin-top:16px}
 .sec-head h2 em{font-style:normal;color:var(--orange)}
-.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1200px}
+.cwrap{overflow:hidden;overflow:clip;margin:-12px -10px -40px;padding:12px 10px 40px;touch-action:pan-y}
+.cgrid{--per:3;display:flex;gap:20px;perspective:1200px}
+.cgrid>.ccard{flex:0 0 calc((100% - (var(--per) - 1) * 20px) / var(--per))}
+.cgrid.move{transition:translate .7s var(--ease)}
+.cgrid img{-webkit-user-drag:none}
+.cnav{position:relative;z-index:2;display:flex;align-items:center;gap:18px;margin-top:28px}
+.cbtn{flex:0 0 auto;width:54px;height:54px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .3s var(--ease)}
+.cbtn:hover{background:var(--orange);transform:scale(1.06)}
+.cbtn svg{width:18px;height:18px}
+.ctimer{flex:1;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.ctimer i{display:block;height:100%;background:var(--orange);transform:scaleX(0);transform-origin:left}
+.ctimer.run i{animation:ctimer 5s linear forwards}
+@keyframes ctimer{to{transform:scaleX(1)}}
 .tilt{position:relative;border-radius:var(--radius);overflow:hidden;transform-style:preserve-3d;transform:rotateX(var(--trx,0)) rotateY(var(--try,0));transition:transform .6s var(--ease),box-shadow .6s;will-change:transform}
 .tilt:hover{box-shadow:0 40px 70px -35px rgba(0,0,0,.45)}
 .ccard{min-height:clamp(440px,42vw,580px);display:flex;flex-direction:column;justify-content:space-between;padding:26px}
@@ -301,8 +313,7 @@ footer{background:var(--ink);color:#fff;padding:60px var(--pad) 0;overflow:hidde
   .burger{display:block}
   .intro,.ct-grid,.m-grid{grid-template-columns:1fr}
   .m-insta{justify-self:start;max-width:520px}
-  .cgrid{grid-template-columns:1fr 1fr}
-  .cgrid .c-lead:nth-child(3){grid-column:1/-1}
+  .cgrid{--per:2}
   .f-grid{grid-template-columns:1fr 1fr}
   .pane{grid-template-columns:1fr}
   .p-side{position:static}
@@ -322,7 +333,7 @@ footer{background:var(--ink);color:#fff;padding:60px var(--pad) 0;overflow:hidde
   .ph-l{transform:translate(-50%,-50%) translateX(-88%) translateZ(-15px) rotateY(14deg) rotateZ(-5deg)}
   .ph-r{transform:translate(-50%,-50%) translateX(88%) translateZ(-15px) rotateY(-14deg) rotateZ(5deg)}
   .band-foot .scroll-hint span{display:none}
-  .cgrid{grid-template-columns:1fr}
+  .cgrid{--per:1.15}
   .f-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
@@ -473,8 +484,10 @@ footer{background:var(--ink);color:#fff;padding:60px var(--pad) 0;overflow:hidde
     <div class="rv"><span class="eyebrow">Unsere Creator</span><h2>Gesichter,<br><em>denen man folgt.</em></h2></div>
     <a class="btn btn-orange magnetic rv d2" href="mailto:kontakt@llk-management.com?subject=Creator-Anfrage">Creator anfragen <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
   </div>
-  <div class="cgrid">
-    <a class="ccard c-lead tilt rv" href="https://www.instagram.com/leonardo.olc/" target="_blank" rel="noopener">
+  <div class="rv">
+  <div class="cwrap" id="cwrap">
+  <div class="cgrid" id="cgrid">
+    <a class="ccard c-lead tilt" href="https://www.instagram.com/leonardo.olc/" target="_blank" rel="noopener">
       <img src="assets/creator-leo.png" alt="" loading="lazy">
       <div class="c-top"><span class="pill" style="font-size:12px;padding:7px 12px">Profil ansehen</span></div>
       <div>
@@ -482,7 +495,7 @@ footer{background:var(--ink);color:#fff;padding:60px var(--pad) 0;overflow:hidde
         <div class="c-meta"><span>@leonardo.olc</span><span class="f">285K Follower</span></div>
       </div>
     </a>
-    <a class="ccard c-lead tilt rv d1" href="https://www.instagram.com/mariella.090/" target="_blank" rel="noopener" aria-label="Mariella auf Instagram ansehen">
+    <a class="ccard c-lead tilt" href="https://www.instagram.com/mariella.090/" target="_blank" rel="noopener" aria-label="Mariella auf Instagram ansehen">
       <img id="img-mariella" src="assets/mariella.jpeg" alt="" loading="lazy" style="object-position:50% 60%">
       <div class="c-top"><span class="pill" style="font-size:12px;padding:7px 12px">Profil ansehen</span></div>
       <div>
@@ -490,7 +503,7 @@ footer{background:var(--ink);color:#fff;padding:60px var(--pad) 0;overflow:hidde
         <div class="c-meta"><span>@mariella.090</span><span class="f">50K Follower</span></div>
       </div>
     </a>
-    <a class="ccard c-lead tilt rv d2" href="https://www.instagram.com/loulou_fbl/" target="_blank" rel="noopener" aria-label="Loulou auf Instagram ansehen">
+    <a class="ccard c-lead tilt" href="https://www.instagram.com/loulou_fbl/" target="_blank" rel="noopener" aria-label="Loulou auf Instagram ansehen">
       <img id="img-loulou" src="assets/Loulou.jpeg" alt="" loading="lazy">
       <div class="c-top"><span class="pill" style="font-size:12px;padding:7px 12px">Profil ansehen</span></div>
       <div>
@@ -498,6 +511,29 @@ footer{background:var(--ink);color:#fff;padding:60px var(--pad) 0;overflow:hidde
         <div class="c-meta"><span>@loulou_fbl</span><span class="f">85K Follower</span></div>
       </div>
     </a>
+    <a class="ccard c-lead tilt" href="https://www.instagram.com/noah4who/" target="_blank" rel="noopener" aria-label="Noah auf Instagram ansehen">
+      <img id="img-noah" src="assets/noah.jpg" alt="" loading="lazy">
+      <div class="c-top"><span class="pill" style="font-size:12px;padding:7px 12px">Profil ansehen</span></div>
+      <div>
+        <div class="c-name">Noah</div>
+        <div class="c-meta"><span>@noah4who</span></div>
+      </div>
+    </a>
+    <a class="ccard c-lead tilt" href="https://www.instagram.com/janton4ig/" target="_blank" rel="noopener" aria-label="Janton auf Instagram ansehen">
+      <img id="img-janton" src="assets/janton.jpg" alt="" loading="lazy">
+      <div class="c-top"><span class="pill" style="font-size:12px;padding:7px 12px">Profil ansehen</span></div>
+      <div>
+        <div class="c-name">Janton</div>
+        <div class="c-meta"><span>@janton4ig</span></div>
+      </div>
+    </a>
+  </div>
+  </div>
+  <div class="cnav">
+    <button type="button" class="cbtn" id="c-prev" aria-label="Vorheriger Creator"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3m4-4L3 8l4 4"/></svg></button>
+    <div class="ctimer" id="c-timer" aria-hidden="true"><i></i></div>
+    <button type="button" class="cbtn" id="c-next" aria-label="Nächster Creator"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+  </div>
   </div>
 </section>
 
@@ -644,11 +680,98 @@ footer{background:var(--ink);color:#fff;padding:60px var(--pad) 0;overflow:hidde
     const candidates = [];
     tries.forEach(f => { candidates.push('assets/' + f); candidates.push(f); });
     let ci = 0;
-    img.addEventListener('error', () => { ci += 1; if (ci < candidates.length) img.src = candidates[ci]; });
+    img.addEventListener('error', () => {
+      ci += 1;
+      if (ci < candidates.length) img.src = candidates[ci];
+      else img.style.visibility = 'hidden';   // no photo yet: show the plain card
+    });
     img.src = candidates[0];
   };
   photoFallback($('#img-mariella'), 'mariella');
   photoFallback($('#img-loulou'), 'loulou');
+  photoFallback($('#img-noah'), 'noah');
+  photoFallback($('#img-janton'), 'janton');
+
+  // Creator carousel: moves on every 5 s until the visitor takes over (until the next page load)
+  const cwrap = $('#cwrap'), cgrid = $('#cgrid');
+  if (cwrap && cgrid) {
+    const DELAY = 5000, timer = $('#c-timer');
+    let auto = !reduce, visible = false, paused = false, busy = false, tid = 0;
+
+    // Endless loop: the card that leaves on one side is re-attached on the other
+    const slide = dir => {
+      if (busy) return;
+      busy = true;
+      const dist = cgrid.firstElementChild.offsetWidth + parseFloat(getComputedStyle(cgrid).columnGap);
+      if (dir < 0) {
+        cgrid.prepend(cgrid.lastElementChild);
+        cgrid.style.translate = `${-dist}px`;
+        void cgrid.offsetWidth;
+      }
+      cgrid.classList.add('move');
+      cgrid.style.translate = dir > 0 ? `${-dist}px` : '0px';
+      setTimeout(() => {
+        cgrid.classList.remove('move');
+        if (dir > 0) cgrid.append(cgrid.firstElementChild);
+        cgrid.style.translate = '';
+        busy = false;
+      }, reduce ? 20 : 720);
+    };
+
+    const stopTimer = () => { clearTimeout(tid); timer.classList.remove('run'); };
+    const schedule = () => {
+      stopTimer();
+      if (!auto || !visible || paused || document.hidden) return;
+      void timer.offsetWidth;
+      timer.classList.add('run');
+      tid = setTimeout(() => { slide(1); schedule(); }, DELAY);
+    };
+    const takeOver = dir => { auto = false; stopTimer(); slide(dir); };
+
+    $('#c-prev').addEventListener('click', () => takeOver(-1));
+    $('#c-next').addEventListener('click', () => takeOver(1));
+
+    // Swiping counts as taking over, too
+    let sx = 0, sy = 0, down = false, swiped = false;
+    cwrap.addEventListener('pointerdown', e => { down = true; swiped = false; sx = e.clientX; sy = e.clientY; });
+    addEventListener('pointerup', e => {
+      if (!down) return;
+      down = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; takeOver(dx < 0 ? 1 : -1); }
+    });
+    addEventListener('pointercancel', () => { down = false; });
+    cwrap.addEventListener('dragstart', e => e.preventDefault());
+    cwrap.addEventListener('click', e => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+    let wheelLock = 0;
+    cwrap.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) < 12 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (!wheelLock) takeOver(e.deltaX > 0 ? 1 : -1);
+      clearTimeout(wheelLock);
+      wheelLock = setTimeout(() => { wheelLock = 0; }, 200);
+    }, { passive: false });
+
+    // Wait while someone is looking closely at a card, so it does not move away under the pointer
+    cwrap.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { paused = true; schedule(); } });
+    cwrap.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { paused = false; schedule(); } });
+    cgrid.addEventListener('focusin', e => {
+      if (!e.target.matches(':focus-visible')) return;
+      paused = true; schedule();
+      const per = Math.floor(parseFloat(getComputedStyle(cgrid).getPropertyValue('--per')));
+      while ([...cgrid.children].indexOf(e.target) >= per) cgrid.append(cgrid.firstElementChild);
+      e.target.focus();
+    });
+    cgrid.addEventListener('focusout', () => { paused = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+
+    // Starts only once the cards are on screen, so visitors see the first creator first
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) $$('img', cgrid).forEach(i => { i.loading = 'eager'; });
+      schedule();
+    }, { threshold: .35 }).observe(cwrap);
+  }
 
   // Instagram-style slider: slides are picked up from assets/insta/slide-1.jpg, slide-2.jpg, ...
   const igc = $('#igc');
